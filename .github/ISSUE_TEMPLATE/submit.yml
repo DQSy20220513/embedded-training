@@ -1,0 +1,56 @@
+name: 提交作业
+description: 填学号、姓名、GitHub 用户名和你已建好的作业仓库链接
+title: "[提交] "
+labels: ["submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        还没建仓库？先点 [这里](https://github.com/DQSy20220513/embedded-training/generate) 生成（名字带学号、勾 Private）。
+
+  - type: input
+    id: student_id
+    attributes:
+      label: 学号
+      description: 6–12 位数字
+      placeholder: "2023000001"
+    validations:
+      required: true
+
+  - type: input
+    id: name
+    attributes:
+      label: 姓名
+      placeholder: 张三
+    validations:
+      required: true
+
+  - type: input
+    id: github_username
+    attributes:
+      label: GitHub 用户名
+      description: github.com/xxx 里的那个 xxx
+      placeholder: zhangsan
+    validations:
+      required: true
+
+  - type: input
+    id: repo_url
+    attributes:
+      label: 作业仓库链接
+      description: 形如 https://github.com/你的用户名/embedded-2026-学号
+      placeholder: https://github.com/zhangsan/embedded-2026-2023000001
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: 确认
+      options:
+        - label: 仓库名里包含我的学号，且仓库是 Private
+          required: true
+        - label: 我已经把 DQSy20220513 加成 Read 协作者（不加我也能交，但看不到自动评分）
+          required: false
+        - label: 我读过提交规矩（不改目录名、不提交 build/、每周至少 push 3 次）
+          required: true
