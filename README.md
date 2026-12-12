@@ -19,8 +19,13 @@
 └── docs/
     ├── classroom-setup.md   教师侧：建组织、建 classroom、建作业的完整步骤
     ├── student-guide.md     学员侧：第一天怎么用（可直接发给新成员）
-    └── curriculum.md        6 周培训大纲与每周作业设计
+    ├── curriculum.md        6 周培训大纲与每周作业设计
+    ├── announcement.md      群公告文案 + Classroom 每份作业的填写参数
+    ├── roster-template.csv  Classroom 学生名单模板（学号 ↔ GitHub 用户名）
+    └── assignments/         每周作业说明（粘到 Classroom 的 description 里）
 ```
+
+**在线地址**：<https://github.com/HITMA2026/embedded-training>（私有，模板仓库已开启）
 
 ## 目标硬件与工具链
 
