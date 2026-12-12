@@ -1,0 +1,96 @@
+name: record-submission
+
+# 学生用 Issue Form 登记作业仓库 → 自动校验、打标签、回一条清单。
+# 助教看本仓库 Issues = 全班提交台账。
+
+on:
+  issues:
+    types: [opened, edited, reopened]
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  record:
+    if: startsWith(github.event.issue.title, '[提交]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 解析表单
+        id: p
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: python3 .github/scripts/parse_submission.py "$ISSUE_BODY"
+
+      - name: 回评 + 打标签
+        uses: actions/github-script@v7
+        env:
+          OK: ${{ steps.p.outputs.ok }}
+          STUDENT_ID: ${{ steps.p.outputs.student_id }}
+          STUDENT_NAME: ${{ steps.p.outputs.name }}
+          USERNAME: ${{ steps.p.outputs.username }}
+          REPO: ${{ steps.p.outputs.repo }}
+          ERRORS: ${{ steps.p.outputs.errors }}
+          NAME_HAS_ID: ${{ steps.p.outputs.name_has_id }}
+        with:
+          script: |
+            const ok = process.env.OK === 'true';
+            const errors = (process.env.ERRORS || '').trim();
+            const id = process.env.STUDENT_ID || '';
+            const name = process.env.STUDENT_NAME || '';
+            const user = process.env.USERNAME || '';
+            const repo = process.env.REPO || '';
+            const hasId = process.env.NAME_HAS_ID === 'true';
+
+            const labels = ['submission', ok ? '已登记' : '需要修改'];
+            const colors = { 'submission': '1d76db', '已登记': '0e8a16', '需要修改': 'd93f0b' };
+            for (const label of labels) {
+              try {
+                await github.rest.issues.getLabel({ owner: context.repo.owner, repo: context.repo.repo, name: label });
+              } catch (e) {
+                if (e.status === 404) {
+                  await github.rest.issues.createLabel({
+                    owner: context.repo.owner, repo: context.repo.repo,
+                    name: label, color: colors[label] || 'ededed',
+                  });
+                }
+              }
+            }
+
+            const table = [
+              '| 项 | 值 |',
+              '| --- | --- |',
+              `| 学号 | ${id} |`,
+              `| 姓名 | ${name} |`,
+              `| GitHub | @${user} |`,
+              `| 作业仓库 | ${repo} |`,
+            ].join('\n');
+
+            let body;
+            if (!ok) {
+              const list = errors.split('\n').filter(Boolean).map(e => `- ${e}`).join('\n');
+              body = ['### 还差一点 ❌', '', list || '- 表单填写不完整', '',
+                '**改法**：点右上角 `Edit` 补上，保存后我会自动重新检查。', '', table].join('\n');
+            } else {
+              const tip = hasId ? [] : ['', '> ⚠️ 仓库名里没找到学号。改名后（Settings → Rename）记得回来 `Edit` 更新链接。'];
+              body = [
+                '### 已登记 ✅', '', table, ...tip, '',
+                '**如果还没加协作者**：到你仓库的 **Settings → Collaborators → Add people**，加 `' + context.repo.owner + '`，权限 Read。',
+                '（不加也能交，但助教看不到自动评分。）', '',
+                '---', '',
+                '**接下来**：改代码 → `git push` → 打开你仓库的 **Actions**',
+                '', '1. `build` = 编译检查（红了就是编译不过，点进去看错误行）',
+                '2. `GitHub Classroom Workflow` = 自动评分（点 Autograding 看每项 ✓/✗ 和总分）',
+                '', '分数不满意就改，改完再 push，可以反复刷。**每周不用重新登记。**',
+              ].join('\n');
+            }
+
+            await github.rest.issues.createComment({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, body,
+            });
+            await github.rest.issues.addLabels({
+              owner: context.repo.owner, repo: context.repo.repo, issue_number: context.issue.number, labels,
+            });
