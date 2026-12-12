@@ -55,11 +55,22 @@ bash verify.sh
 
 **再真编译**（需要 arduino-cli + ESP32 核心）：
 
+Windows 一键（自动装 arduino-cli、装 ESP32 核心、编译三个 sketch）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\local-compile.ps1
+```
+
+Linux / macOS 手动：
+
 ```bash
 arduino-cli core install esp32:esp32
 arduino-cli lib install "ESP32Servo"
 arduino-cli compile --fqbn esp32:esp32:esp32 lesson01_blink
 ```
+
+> 首次跑 `local-compile.ps1` 会下载约 300MB 的 ESP32 核心，之后每次约 30 秒。
+> 也能直接用 GitHub Actions 验证：push 后看 `build` 是否变绿，约 4 分钟。
 
 > 评分脚本对源码做的是**文本规则检查**（去注释后匹配波特率、格式、缓冲保护等），
 > 因此能秒出分，但不能证明代码真能编译——编译由 `build.yml` 负责，两者互补。
