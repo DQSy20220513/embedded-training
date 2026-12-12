@@ -1,0 +1,16 @@
+# 统一换行：脚本必须 LF，否则 GitHub Actions 上 bash 会报 $'\r': command not found
+* text=auto eol=lf
+
+*.sh    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.ino   text eol=lf
+*.h     text eol=lf
+*.cpp   text eol=lf
+*.json  text eol=lf
+*.md    text eol=lf
+
+# 二进制/生成物不做换行处理
+*.bin   binary
+*.png   binary
+*.pdf   binary
