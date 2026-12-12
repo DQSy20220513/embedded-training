@@ -2,7 +2,19 @@
 
 本仓库是**模板仓库（template repository）**，用于给 GitHub Classroom 的每个新成员生成一份**私有作业仓库**。
 
-新成员不需要理解 fork / PR，只需要：点邀请链接 → 仓库自动生成 → 本地写代码 → `git push` → 在浏览器里看自动评分。
+新成员不需要理解 fork / PR，只需要：点登记链接 → 助教（或一键模板）给他生成私有作业仓库 → 本地写代码 → `git push` → 在浏览器里看自动评分。
+
+## 交作业入口（发给新成员的链接）
+
+| 用途 | 链接 |
+| --- | --- |
+| 登记（学生只需要点这个） | <https://github.com/HITMA2026/embedded-homework/issues/new?template=submit.yml> |
+| 提交台账（助教看这里） | <https://github.com/HITMA2026/embedded-homework/issues?q=is%3Aissue> |
+| 自助生成仓库 | <https://github.com/HITMA2026/embedded-training/generate> |
+
+流程：学生填学号/姓名/GitHub 用户名 → Issue 机器人校验并打标签 → 助教跑
+`tools\provision-students.ps1` 批量从本模板生成每人私有仓库 + 邀请协作者 + 回评链接 →
+学生 clone 后每周 push 即交。
 
 ## 目录结构
 
