@@ -1,0 +1,57 @@
+name: build
+
+# 每次 push 都编译三个示例：给学员即时反馈（不参与打分）。
+# 想让它成为硬性门禁：组织/仓库 Settings -> Branches -> 保护 main，勾选 "Require status checks"。
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        sketch:
+          - lesson01_blink
+          - lesson02_serial
+          - lesson03_servo
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Cache arduino-cli data
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.arduino15
+            ~/Arduino/libraries
+          key: arduino-esp32-${{ runner.os }}-v1
+
+      - name: Install arduino-cli
+        uses: arduino/setup-arduino-cli@v1
+
+      - name: Install ESP32 core
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config set board_manager.additional_urls \
+            https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+
+      - name: Install libraries
+        run: arduino-cli lib install "ESP32Servo"
+
+      - name: Compile ${{ matrix.sketch }}
+        run: |
+          arduino-cli compile \
+            --fqbn esp32:esp32:esp32 \
+            --warnings all \
+            --output-dir build/${{ matrix.sketch }} \
+            ${{ matrix.sketch }}

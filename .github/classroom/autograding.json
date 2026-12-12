@@ -1,0 +1,74 @@
+{
+  "tests": [
+    {
+      "name": "01 仓库结构：三周作业目录齐全",
+      "setup": "",
+      "run": "bash ./grader/01_structure.sh",
+      "input": "",
+      "output": "PASS",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 10
+    },
+    {
+      "name": "02 第1周：115200 波特率 + 心跳行格式",
+      "setup": "",
+      "run": "bash ./grader/02_lesson01_heartbeat.sh",
+      "input": "",
+      "output": "PASS",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 20
+    },
+    {
+      "name": "03 第1周：用 millis() 非阻塞计时",
+      "setup": "",
+      "run": "bash ./grader/03_lesson01_nonblocking.sh",
+      "input": "",
+      "output": "PASS",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 10
+    },
+    {
+      "name": "04 第2周：PING / LED / THR 三条命令齐全",
+      "setup": "",
+      "run": "bash ./grader/04_lesson02_commands.sh",
+      "input": "",
+      "output": "PASS",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 25
+    },
+    {
+      "name": "05 第2周：缓冲区长度保护与非法输入处理",
+      "setup": "",
+      "run": "bash ./grader/05_lesson02_safety.sh",
+      "input": "",
+      "output": "PASS",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 10
+    },
+    {
+      "name": "06 第3周：舵机 50Hz / 500-2500us 脉宽配置",
+      "setup": "",
+      "run": "bash ./grader/06_lesson03_servo.sh",
+      "input": "",
+      "output": "PASS",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 15
+    },
+    {
+      "name": "07 第3周：STOP/START 与角度回显",
+      "setup": "",
+      "run": "bash ./grader/07_lesson03_states.sh",
+      "input": "",
+      "output": "PASS",
+      "comparison": "included",
+      "timeout": 120,
+      "points": 10
+    }
+  ]
+}

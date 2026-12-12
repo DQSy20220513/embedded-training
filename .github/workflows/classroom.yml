@@ -1,0 +1,23 @@
+name: GitHub Classroom Workflow
+
+# GitHub Classroom 自动评分入口。学员每次 push 后：
+#   Actions -> GitHub Classroom Workflow -> Autograding 查看分数与失败项。
+# 教师端 Assignment 页面可看到全班成绩表。
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  checks: write
+  actions: read
+  contents: read
+
+jobs:
+  build:
+    name: Autograding
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: education/autograding@v1
