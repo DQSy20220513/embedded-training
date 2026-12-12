@@ -17,6 +17,10 @@
 #include <Arduino.h>
 #include <ESP32Servo.h>
 
+#ifndef LED_BUILTIN
+#define LED_BUILTIN 2  // 通用 esp32:esp32:esp32 板型不定义它，必须自己兜底
+#endif
+
 static const int      kServoPin     = 13;
 static const uint32_t kSweepPeriod  = 2000;  // 单程 2s，往返 4s
 static const int      kAngleMin     = 0;
@@ -26,7 +30,6 @@ static Servo    servo;
 static bool     sweeping = true;
 static uint32_t lastSweepAt = 0;
 static uint32_t sweepStartAt = 0;
-static int      fixedAngle = 90;
 static bool     ledState = false;
 static uint32_t tickCount = 0;
 
@@ -47,6 +50,7 @@ static void applyAngle(int deg) {
 
 void setup() {
   Serial.begin(115200);
+  pinMode(LED_BUILTIN, OUTPUT);
   servo.setPeriodHertz(50);
   servo.attach(kServoPin, 500, 2500);
   servo.write(kAngleMin);
